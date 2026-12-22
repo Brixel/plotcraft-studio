@@ -149,7 +149,6 @@ pub struct Browser {
     pub name: String,
     pub entry: String,
     pub status: String,
-    pub scroll: egui::Id,
 }
 
 impl Browser {
@@ -161,7 +160,6 @@ impl Browser {
             name: String::new(),
             entry: String::new(),
             status: String::new(),
-            scroll: egui::Id::new("filebrowser"),
         }
     }
 

@@ -29,13 +29,6 @@ pub fn count() -> usize {
     TABLE.get().map(|v| v.len()).unwrap_or(0)
 }
 
-pub fn name(index: usize) -> String {
-
-    get(index)
-        .map(|f| f.name.clone())
-        .unwrap_or_else(|| "engraving font".to_string())
-}
-
 /// The names of every font the app can cut text with, in list order.
 pub fn names() -> Vec<String> {
     TABLE

@@ -72,7 +72,6 @@ struct App {
     sel_w: f64,
     sel_h: f64,
     sel_keep_aspect: bool,
-    sel_resizing: bool,
     /// the bounding box we last applied from the size panel (to avoid re-syncing)
     sel_last_applied: Option<(f64, f64, f64, f64)>,
     /// the small squares at the corners of the pick, in window points
@@ -154,7 +153,6 @@ impl App {
             sel_w: 0.0,
             sel_h: 0.0,
             sel_keep_aspect: false,
-            sel_resizing: false,
             sel_last_applied: None,
             resize_doc: None,
             grab_off: (0.0, 0.0),
@@ -355,7 +353,7 @@ impl App {
                 let ow = o.2 - o.0;
                 let oh = o.3 - o.1;
                 if ow > 0.0 && oh > 0.0 {
-                    let ratio = ow / oh;
+                    let _ratio = ow / oh;
                     let nw = a2 - a0;
                     let nh = a3 - a1;
                     // use the larger scale to fit, then adjust the other dimension
@@ -1501,7 +1499,7 @@ impl eframe::App for App {
                 painter.rect_stroke(
                     box_r.expand(3.0),
                     2.0,
-                    egui::Stroke::new(1.5, egui::Color32::from_rgb(60, 140, 255)),
+                    egui::Stroke::new(1.5_f32, egui::Color32::from_rgb(60, 140, 255)),
                 );
                 // Escape cancels the edit from anywhere; committing is done by the
                 // "Done" button in the editing panel (Enter there means a new line)
@@ -1743,7 +1741,7 @@ impl eframe::App for App {
                         }
                         _ => {}
                     }
-                } else if resp.drag_released() {
+                } else if resp.drag_stopped() {
                     match self.tool {
                         Tool::Rect | Tool::Ellipse | Tool::Line => {
                             if let Some((s, e)) = self.drag.take() {
