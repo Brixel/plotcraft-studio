@@ -1,0 +1,4 @@
+app/target/
+*.plt
+shots/
+.DS_Store

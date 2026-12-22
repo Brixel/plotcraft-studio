@@ -1,0 +1,27 @@
+[package]
+name = "plotcraft"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "plotcraft"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "0.27", default-features = false, features = ["glow", "x11", "wayland", "default_fonts"] }
+egui = "0.27"
+libc = "0.2"
+serde = { version = "1", features = ["derive"] }
+ttf-parser = "=0.25.1"
+
+# pinned for the older toolchain on this computer (cargo 1.75 cannot read edition2024 crates)
+ahash = "=0.8.11"
+getrandom = "=0.2.15"
+home = "=0.5.9"
+#hashbrown = "=0.14.5"
+#indexmap = "=2.2.6"
+idna_adapter = "=1.1.0"
+smithay-clipboard = "=0.7.1"
+utf8_iter = "=1.0.4"
+quick-xml = "=0.36.1"
+wayland-scanner = "=0.31.1"
